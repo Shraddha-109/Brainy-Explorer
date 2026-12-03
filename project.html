@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f6ff">
+  <title>Brainy Explorer | Fun Quiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Brainy Explorer home">
+        <span class="brand-mark">✦</span>
+        <span>brainy<span class="brand-accent">explorer</span></span>
+      </a>
+      <span class="topbar-note"><span class="live-dot"></span> A little fun, a lot of learning</span>
+    </header>
+
+    <main>
+      <!-- Welcome screen -->
+      <section id="front-page" class="screen welcome-screen">
+        <div class="welcome-copy">
+          <span class="eyebrow"><span>✦</span> THE FUN WAY TO LEARN</span>
+          <h1>Big ideas start<br>with <span class="highlight">curious minds.</span></h1>
+          <p class="intro">Ready for a mini adventure? Pick a topic, challenge yourself, and see how many answers you can get right.</p>
+          <button class="primary-btn start-btn" onclick="showLogin()">Start your adventure <span>→</span></button>
+          <div class="trust-row">
+            <span>✓ Made for curious kids</span>
+            <span>✓ Quick 15-second questions</span>
+          </div>
+        </div>
+        <div class="welcome-art" aria-hidden="true">
+          <div class="art-orbit orbit-one"></div>
+          <div class="art-orbit orbit-two"></div>
+          <div class="art-card">
+            <span class="art-spark spark-one">✦</span>
+            <span class="art-spark spark-two">✧</span>
+            <div class="brain-emoji">🧠</div>
+            <div class="art-caption">Think. Play. Grow.</div>
+          </div>
+          <div class="float-chip chip-top">🚀 Explore</div>
+          <div class="float-chip chip-bottom">⭐ You're brilliant!</div>
+        </div>
+      </section>
+
+      <!-- Login and sign-up -->
+      <section id="login-page" class="screen selection-screen auth-screen hidden">
+        <div class="step-label">WELCOME TO BRAINY EXPLORER</div>
+        <div class="step-icon">🔐</div>
+        <h1 id="auth-heading">Welcome back!</h1>
+        <p class="section-subtitle" id="auth-subtitle">Log in to continue your learning adventure.</p>
+
+        <div class="auth-tabs">
+          <button id="login-tab" class="auth-tab active" type="button" onclick="switchAuth('login')">Log in</button>
+          <button id="signup-tab" class="auth-tab" type="button" onclick="switchAuth('signup')">Sign up</button>
+        </div>
+
+        <form id="login-form" class="form-content auth-form" onsubmit="loginUser(event)" novalidate>
+          <label for="login-name">Your name</label>
+          <input type="text" id="login-name" placeholder="Enter your name" autocomplete="username">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" placeholder="Enter your password" autocomplete="current-password">
+          <p id="login-error" class="form-message" aria-live="polite"></p>
+          <button class="primary-btn full-btn" type="submit">Log in <span>→</span></button>
+          <p class="auth-switch-text">New here? <button type="button" onclick="switchAuth('signup')">Create an account</button></p>
+        </form>
+
+        <form id="signup-form" class="form-content auth-form hidden" onsubmit="signupUser(event)" novalidate>
+          <label for="signup-name">Your name</label>
+          <input type="text" id="signup-name" placeholder="Enter your name" autocomplete="name">
+          <label for="signup-password">Create password</label>
+          <input type="password" id="signup-password" placeholder="Create a strong password" autocomplete="new-password" oninput="checkPasswordRules()">
+          <div class="password-rules">
+            <p id="rule-length">○ At least 8 characters</p>
+            <p id="rule-upper">○ One uppercase letter (A–Z)</p>
+            <p id="rule-lower">○ One lowercase letter (a–z)</p>
+            <p id="rule-special">○ One special character (!@#$...)</p>
+          </div>
+          <p id="signup-error" class="form-message" aria-live="polite"></p>
+          <button class="primary-btn full-btn" type="submit">Create account <span>→</span></button>
+          <p class="auth-switch-text">Already registered? <button type="button" onclick="switchAuth('login')">Log in</button></p>
+        </form>
+      </section>
+
+      <!-- Age selection -->
+      <section id="age-category" class="screen selection-screen hidden">
+        <div class="step-label">CHOOSE YOUR ADVENTURE · 02</div>
+        <div class="step-icon">🎈</div>
+        <h1>How old are you?</h1>
+        <p class="section-subtitle">We'll find questions that are just right for you.</p>
+        <div class="choice-grid age-grid">
+          <button class="choice-card" onclick="selectAge('6')">
+            <span class="choice-emoji">🧸</span>
+            <strong>4 – 6 years</strong>
+            <small>Little learners</small>
+            <span class="choice-arrow">→</span>
+          </button>
+          <button class="choice-card" onclick="selectAge('7')">
+            <span class="choice-emoji">🌟</span>
+            <strong>7 – 10 years</strong>
+            <small>Bright explorers</small>
+            <span class="choice-arrow">→</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Subject selection -->
+      <section id="subject-selection" class="screen selection-screen hidden">
+        <div class="step-label">PICK A TOPIC · 03</div>
+        <div class="step-icon">🧭</div>
+        <h1>Where shall we explore?</h1>
+        <p class="section-subtitle">Choose the subject you feel like playing today.</p>
+        <div class="choice-grid subject-grid">
+          <button class="choice-card subject-maths" onclick="showLevel('maths')">
+            <span class="choice-emoji">➗</span><strong>Maths</strong>
+            <small>Numbers & puzzles</small><span class="choice-arrow">→</span>
+          </button>
+          <button class="choice-card subject-gk" onclick="showLevel('gk')">
+            <span class="choice-emoji">🌍</span><strong>General Knowledge</strong>
+            <small>Discover the world</small><span class="choice-arrow">→</span>
+          </button>
+          <button class="choice-card subject-sports" onclick="showLevel('sports')">
+            <span class="choice-emoji">🏆</span><strong>Sports</strong>
+            <small>Games & champions</small><span class="choice-arrow">→</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Level selection -->
+      <section id="level-selection" class="screen selection-screen hidden">
+        <div class="step-label">SET YOUR CHALLENGE · 04</div>
+        <div class="step-icon">⚡</div>
+        <h1>Choose your level</h1>
+        <p class="section-subtitle">You can do it! Pick the challenge that feels right.</p>
+        <div class="choice-grid level-grid">
+          <button class="level-card easy-level" onclick="startQuiz('easy')">
+            <span class="level-emoji">🌱</span><strong>Easy</strong><small>Warm up</small>
+          </button>
+          <button class="level-card medium-level" onclick="startQuiz('medium')">
+            <span class="level-emoji">🔥</span><strong>Medium</strong><small>Step it up</small>
+          </button>
+          <button class="level-card hard-level" onclick="startQuiz('hard')">
+            <span class="level-emoji">💎</span><strong>Hard</strong><small>Go for it</small>
+          </button>
+        </div>
+      </section>
+
+      <!-- Quiz -->
+      <section id="quiz-container" class="screen quiz-screen hidden">
+        <div class="quiz-topline">
+          <span class="quiz-tag">🧠 BRAINY CHALLENGE</span>
+          <span class="timer-pill">⏱ <span id="timer">15</span> sec</span>
+        </div>
+        <div class="quiz-decoration">✦</div>
+        <p class="question-kicker">YOUR QUESTION</p>
+        <h1 id="question-text"></h1>
+        <div id="options" class="answer-grid"></div>
+        <p id="explanation" class="explanation" aria-live="polite"></p>
+        <div class="quiz-footer"><span>Take your time and do your best!</span><span>✨</span></div>
+      </section>
+      <div class="quit-row">
+        <button id="quit-quiz" onclick="quitQuiz()" class="text-btn quiz-btn hidden">Quit quiz</button>
+      </div>
+
+      <!-- Results -->
+      <section id="scoreboard" class="screen result-screen hidden">
+        <div class="result-confetti">🎉</div>
+        <div class="step-label">ADVENTURE COMPLETE</div>
+        <h1>Look at you, superstar!</h1>
+        <p class="section-subtitle">You finished the Brainy Explorer challenge.</p>
+        <div class="score-card">
+          <span class="score-label">YOUR SCORE</span>
+          <div class="score-number"><span id="score"></span></div>
+          <span class="score-message">Every question makes you smarter!</span>
+        </div>
+        <button class="primary-btn" onclick="restartQuiz()">Play again <span>↻</span></button>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>✦ Keep wondering. Keep learning.</span>
+      <span>Brainy Explorer Quiz</span>
+    </footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
